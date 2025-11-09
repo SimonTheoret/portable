@@ -1,0 +1,13 @@
+[workspace]
+resolver = "3"
+members = ["client", "daemon"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["Simon Théorêt"]
+
+[workspace.dependencies]
+prost = "0.14.1"
+tonic = "0.14.2"
+tonic-prost = "0.14.2"

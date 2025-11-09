@@ -1,0 +1,54 @@
+syntax = "proto3";
+package interface;
+
+message BuildExecutable {
+  string command = 1;
+  repeated string args = 2;
+}
+
+message BuildExecutableOutput {
+  string out = 1;
+  bool completed = 2;
+}
+
+message StartProcess {
+  string executable = 1;
+  string args = 2;
+}
+
+message ProcessOutput {
+  string out = 1;
+}
+
+message EndProcess {
+  string pid = 1;
+}
+
+message EndProcessOutput {
+  string out = 1;
+}
+
+message EndDaemon
+{
+
+}
+
+message EndDaemonOutput {
+  string out = 1;
+}
+
+message HealthCheck {
+  string content = 1;
+}
+
+message Alive {
+  bool alive = 1;
+}
+
+service Daemon{
+  rpc IsAlive(HealthCheck) returns (Alive);
+  rpc Build(BuildExecutable) returns (stream BuildExecutableOutput);
+  rpc Launch(StartProcess) returns (stream ProcessOutput);
+  rpc End(EndProcess) returns (stream EndProcessOutput);
+  rpc Kill(EndProcess) returns (stream EndDaemonOutput);
+}
